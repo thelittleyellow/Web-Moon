@@ -76,6 +76,32 @@ export const mockFacebookSignUp = async () => {
   };
 };
 
+export const mockLogin = async (email, password) => {
+  // Simulate API delay
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  
+  // Basic validation
+  if (!email || !password) {
+    throw new Error('Email and password are required');
+  }
+  
+  // Check if user exists
+  const users = JSON.parse(localStorage.getItem('mockUsers') || '[]');
+  const user = users.find(u => u.email === email);
+  
+  if (!user) {
+    throw new Error('User not found. Please sign up first.');
+  }
+  
+  // Mock successful login (in real app, would verify password)
+  localStorage.setItem('currentUser', JSON.stringify(user));
+  
+  return {
+    success: true,
+    user: user
+  };
+};
+
 export const mockLogout = () => {
   localStorage.removeItem('currentUser');
   return { success: true };
