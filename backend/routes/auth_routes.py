@@ -1,15 +1,15 @@
 from fastapi import APIRouter, HTTPException, status, Depends
-from motor.motor_asyncio import AsyncIOMotorClient
 from models import UserCreate, UserLogin, Token, PyUser, UserResponse, verify_password, get_password_hash
 from auth import create_access_token, get_current_user
-import os
 
 router = APIRouter(prefix="/api/auth", tags=["authentication"])
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# Database will be injected from server.py
+db = None
+
+def set_db(database):
+    global db
+    db = database
 
 @router.post("/register", response_model=Token, status_code=status.HTTP_201_CREATED)
 async def register(user_data: UserCreate):
