@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List
 import uuid
 from datetime import datetime, timezone
+from routes import auth_routes, character_routes
 
 
 ROOT_DIR = Path(__file__).parent
