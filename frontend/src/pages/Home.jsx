@@ -38,10 +38,10 @@ const Home = () => {
   ];
 
   const characters = [
-    { name: "Reimu Hakurei", role: "Shrine Maiden", color: "from-red-400 to-pink-400" },
-    { name: "Marisa Kirisame", role: "Ordinary Magician", color: "from-yellow-400 to-orange-400" },
-    { name: "Sanae Kochiya", role: "Living Goddess", color: "from-green-400 to-teal-400" },
-    { name: "Sakuya Izayoi", role: "Maid of Time", color: "from-blue-400 to-indigo-400" }
+    { name: "Reimu Hakurei", role: "Shrine Maiden", color: "from-red-400 to-pink-400", slug: "reimu" },
+    { name: "Marisa Kirisame", role: "Ordinary Magician", color: "from-yellow-400 to-orange-400", slug: "marisa" },
+    { name: "Sanae Kochiya", role: "Living Goddess", color: "from-green-400 to-teal-400", slug: "sanae" },
+    { name: "Sakuya Izayoi", role: "Maid of Time", color: "from-blue-400 to-indigo-400", slug: "sakuya" }
   ];
 
   return (
