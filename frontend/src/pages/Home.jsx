@@ -200,14 +200,15 @@ const Home = () => {
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {characters.map((character, index) => (
-                <div 
+                <Link
                   key={index}
-                  className="glassmorphism-card p-6 rounded-xl hover:bg-white/10 transition-all duration-300 transform hover:scale-105 group"
+                  to={`/character/${character.slug}`}
+                  className="glassmorphism-card p-6 rounded-xl hover:bg-white/10 transition-all duration-300 transform hover:scale-105 group cursor-pointer"
                 >
                   <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${character.color} mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}></div>
                   <h4 className="text-white font-semibold mb-1 text-sm">{character.name}</h4>
                   <p className="text-white/60 text-xs">{character.role}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
