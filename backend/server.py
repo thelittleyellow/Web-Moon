@@ -67,6 +67,10 @@ async def get_status_checks():
     
     return status_checks
 
+# Set database for routes
+auth_routes.set_db(db)
+character_routes.set_db(db)
+
 # Include the router in the main app
 app.include_router(api_router)
 
